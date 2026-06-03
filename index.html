@@ -1,16 +1,210 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sožitje</title>
-    <style>
-        * {
-            font-family: Arial, Sans-Serif;
-        }
-    </style>
+    <meta name="description" content="Društvo Sožitje Jesenice, Kranjska Gora in Žirovnica.">
+    <title>Društvo Sožitje Jesenice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <h1>Pozdravljeni, to je moja prva spletna stran!!!</h1>
+    <header class="site-header" id="vrh">
+        <div class="wrapper header-inner">
+            <a class="brand" href="#vrh" aria-label="Društvo Sožitje Jesenice">
+                <img class="logo" src="images/Sožitje LOGO(4).jpg" alt="Društvo Sožitje občin Jesenice, Kranjska Gora in Žirovnica">
+            </a>
+
+            <div class="header-tools">
+                <div class="language-links" aria-label="Jeziki">
+                    <a href="#vrh" aria-current="true">SL</a>
+                    <a href="#vrh">EN</a>
+                </div>
+
+                <form class="search-form" id="siteSearch">
+                    <label class="screen-reader" for="searchInput">Iskanje</label>
+                    <input id="searchInput" type="search" placeholder="Iskanje">
+                    <button type="submit">Išči</button>
+                </form>
+            </div>
+        </div>
+
+        <nav class="main-menu" aria-label="Glavna navigacija">
+            <div class="wrapper">
+                <ul>
+                    <li><a href="#programi">Programi</a></li>
+                    <li><a href="#razpisi">Razpisi</a></li>
+                    <li><a href="#projekti">Projekti</a></li>
+                    <li><a href="#aktualno">Aktualno</a></li>
+                    <li><a href="#galerije">Galerije</a></li>
+                    <li><a href="#forum">Forum</a></li>
+                    <li><a href="#kontakt">Kontakt</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="intro wrapper">
+            <h1>Društvo za pomoč osebam z motnjami v duševnem razvoju Sožitje občin Jesenice, Kranjska Gora in Žirovnica</h1>
+            <p>Text</p>
+            <ul class="intro-links">
+                <li><a href="#o-drustvu">Društvo Sožitje Jesenice</a></li>
+                <li><a href="#programi">Programi</a></li>
+                <li><a href="#forum">Forum</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </section>
+
+        <section class="feature-strip wrapper" id="programi" aria-label="Predstavljene vsebine">
+            <article class="feature-card">
+                <div class="feature-copy">
+                    <h2>Programi društva</h2>
+                    <p>Text</p>
+                    <a href="#aktualno">Preberi več &gt;</a>
+                </div>
+                <img src="images/Sožitje LOGO(4).jpg" alt="">
+            </article>
+
+            <article class="feature-card feature-card-alt" id="projekti">
+                <div class="feature-copy">
+                    <h2>Projekti in dogodki</h2>
+                    <p>Text</p>
+                    <a href="#dogodki">Oglej si vsebine &gt;</a>
+                </div>
+                <img src="images/Sožitje LOGO(4).jpg" alt="">
+            </article>
+        </section>
+
+        <section class="quick-sections wrapper" id="o-drustvu">
+            <article>
+                <h2>Zveza Sožitje</h2>
+                <p>Text</p>
+            </article>
+            <article id="razpisi">
+                <h2>Razpisi</h2>
+                <p>Text</p>
+            </article>
+            <article id="galerije">
+                <h2>Galerije</h2>
+                <p>Text</p>
+            </article>
+        </section>
+
+        <section class="actual wrapper" id="aktualno">
+            <div class="section-header">
+                <h2>Aktualno</h2>
+                <a href="#nov-clanek">Dodaj članek &gt;</a>
+            </div>
+            <div class="status-line" id="storageStatus">Text</div>
+            <div class="articles-list" id="articlesList" aria-live="polite"></div>
+        </section>
+
+        <section class="publisher wrapper" id="nov-clanek">
+            <div class="section-header">
+                <h2>Objavi članek</h2>
+            </div>
+
+            <form class="entry-form" id="articleForm">
+                <div class="form-grid">
+                    <label>
+                        Naslov
+                        <input name="title" type="text" maxlength="120" required placeholder="Text">
+                    </label>
+                    <label>
+                        Datum
+                        <input name="date" type="date" required>
+                    </label>
+                </div>
+                <label>
+                    Kratek povzetek
+                    <input name="summary" type="text" maxlength="220" placeholder="Text">
+                </label>
+                <label>
+                    Vsebina
+                    <textarea name="body" rows="6" required placeholder="Text"></textarea>
+                </label>
+                <label>
+                    Slika
+                    <input name="image" type="file" accept="image/*">
+                </label>
+                <button type="submit">Objavi</button>
+            </form>
+        </section>
+
+        <section class="events wrapper" id="dogodki">
+            <h2>Dogodki</h2>
+            <div class="quote-grid">
+                <blockquote>
+                    <p>Text</p>
+                    <cite>Text</cite>
+                </blockquote>
+                <blockquote>
+                    <p>Text</p>
+                    <cite>Text</cite>
+                </blockquote>
+                <blockquote>
+                    <p>Text</p>
+                    <cite>Text</cite>
+                </blockquote>
+            </div>
+        </section>
+
+        <section class="forum wrapper" id="forum">
+            <div class="section-header">
+                <h2>Forum</h2>
+            </div>
+
+            <form class="entry-form forum-form" id="questionForm">
+                <div class="form-grid">
+                    <label>
+                        Ime
+                        <input name="author" type="text" maxlength="80" required placeholder="Text">
+                    </label>
+                    <label>
+                        Vprašanje
+                        <input name="title" type="text" maxlength="140" required placeholder="Text">
+                    </label>
+                </div>
+                <label>
+                    Opis
+                    <textarea name="body" rows="4" required placeholder="Text"></textarea>
+                </label>
+                <button type="submit">Objavi vprašanje</button>
+            </form>
+
+            <div class="forum-list" id="forumList" aria-live="polite"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="kontakt">
+        <div class="wrapper footer-grid">
+            <div>
+                <h2>Društvo Sožitje Jesenice</h2>
+                <ul>
+                    <li><a href="#o-drustvu">Predstavitev</a></li>
+                    <li><a href="#programi">Programi</a></li>
+                    <li><a href="#aktualno">Aktualno</a></li>
+                    <li><a href="#forum">Forum</a></li>
+                </ul>
+            </div>
+            <div>
+                <h2>Kontakt</h2>
+                <address>
+                    Društvo Sožitje občin Jesenice, Kranjska Gora in Žirovnica<br>
+                    Cesta železarjev 1, 4270 Jesenice<br>
+                    E-mail: Text<br>
+                    Tel.: Text
+                </address>
+            </div>
+        </div>
+        <div class="wrapper copyright">
+            © Društvo Sožitje Jesenice. Text
+        </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
 </body>
 </html>

@@ -1,0 +1,60 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function shortText(value, max) {
+      return value is string && value.size() > 0 && value.size() <= max;
+    }
+
+    function optionalText(value, max) {
+      return value is string && value.size() <= max;
+    }
+
+    function validArticle(data) {
+      return data.keys().hasOnly(["title", "date", "summary", "body", "imageUrl", "createdAt"])
+        && shortText(data.title, 120)
+        && shortText(data.date, 20)
+        && optionalText(data.summary, 220)
+        && shortText(data.body, 8000)
+        && optionalText(data.imageUrl, 2048)
+        && data.createdAt == request.time;
+    }
+
+    function validMessage(data) {
+      return data.keys().hasOnly(["author", "body", "createdAt"])
+        && shortText(data.author, 80)
+        && shortText(data.body, 500)
+        && data.createdAt == request.time;
+    }
+
+    function validQuestion(data) {
+      return data.keys().hasOnly(["author", "title", "body", "createdAt"])
+        && shortText(data.author, 80)
+        && shortText(data.title, 140)
+        && shortText(data.body, 2000)
+        && data.createdAt == request.time;
+    }
+
+    match /articles/{articleId} {
+      allow read: if true;
+      allow create: if validArticle(request.resource.data);
+      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(["imageUrl"])
+        && optionalText(request.resource.data.imageUrl, 2048);
+
+      match /comments/{commentId} {
+        allow read: if true;
+        allow create: if validMessage(request.resource.data);
+      }
+    }
+
+    match /forumQuestions/{questionId} {
+      allow read: if true;
+      allow create: if validQuestion(request.resource.data);
+
+      match /replies/{replyId} {
+        allow read: if true;
+        allow create: if validMessage(request.resource.data);
+      }
+    }
+  }
+}
